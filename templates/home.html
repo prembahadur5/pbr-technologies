@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero"><div class="hero-glow"></div><div class="container hero-grid"><div>
+  <div class="eyebrow-pill">✧ &nbsp; Software services agency</div>
+  <h1>Custom <span class="gradient-text">ERP &amp; mobile apps</span> for growing businesses.</h1>
+  <p class="hero-copy">We design, build, and scale software that fits your operations — not the other way around. Web, mobile, ERP, and AI, shipped by a senior team.</p>
+  <div class="hero-actions"><a class="btn btn-gradient" href="/contact">Request Technical Inquiry <span>→</span></a><a class="btn btn-outline" href="/portfolio">Explore Case Studies</a></div>
+  <div class="trust-row"><span>✓ Senior in-house team</span><span>✓ Weekly demos</span><span>✓ Fixed-scope pilots</span></div>
+</div><div class="hero-visual"><img src="https://images.unsplash.com/photo-1753715613373-90b1ea010731?crop=entropy&cs=srgb&fm=jpg&w=1200&q=80" alt="Software team collaborating"><div class="stat-float"><small>Trusted delivery</small><strong>+340% <em>ERP efficiency</em></strong></div></div></div></section>
+<section class="section container"><div class="section-heading"><span class="kicker">What we do</span><h2>Services built around your business.</h2></div><div class="card-grid three">{% for s in services %}<article class="service-card"><div class="service-icon">{{ s.icon }}</div><h3>{{ s.title }}</h3><p>{{ s.desc }}</p></article>{% endfor %}</div></section>
+<section class="section container"><div class="section-heading row-heading"><div><span class="kicker">Recent work</span><h2>Selected case studies.</h2></div><a class="text-link" href="/portfolio">All work →</a></div><div class="card-grid three">{% for p in portfolio %}<article class="project-card"><img src="{{ p.image_url or 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80' }}" alt="{{ p.title }}"><div class="card-pad"><span class="kicker">{{ p.category or 'Project' }}</span><h3>{{ p.title }}</h3><p>{{ p.impact or p.summary or '' }}</p></div></article>{% else %}<div class="empty-state">New case studies will appear here as projects are published.</div>{% endfor %}</div></section>
+<section class="cta-band"><div class="container cta-content"><div><h2>Have a project in mind?</h2><p>Tell us your goals, timeline, and budget. We'll come back with a scoped proposal in under 48 hours.</p></div><a class="btn btn-gradient" href="/contact">Start an inquiry →</a></div></section>
+{% endblock %}

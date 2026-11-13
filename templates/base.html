@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title or 'PBR Technologies' }}</title>
+  <meta name="description" content="PBR Technologies builds custom ERP systems, web applications, mobile apps and AI automation for growing businesses.">
+  <meta name="robots" content="index,follow"><meta name="theme-color" content="#0b0f19">
+  <meta property="og:site_name" content="PBR Technologies"><meta property="og:title" content="{{ title or 'PBR Technologies' }}">
+  <link rel="canonical" href="https://pbrtechnologies.shop{{ request.url.path }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/site.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="/"><span class="brand-mark">✧</span><span>PBR<span class="brand-dot">.</span>Technologies</span></a>
+  <button class="menu-toggle" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">☰</button>
+  <nav class="main-nav">{% for label, href in nav %}<a href="{{ href }}" class="{% if request.url.path == href %}active{% endif %}">{{ label }}</a>{% endfor %}<a class="mobile-admin" href="/admin/login">Admin Login</a></nav>
+  <a class="btn btn-gradient nav-cta" href="/contact">Get Proposal</a>
+</div></header>
+{% if notice %}<div class="container notice">{{ notice }}</div>{% endif %}
+{% block content %}{% endblock %}
+<footer class="site-footer"><div class="container footer-grid">
+  <div><a class="brand footer-brand" href="/"><span class="brand-mark">✧</span><span>PBR Technologies</span></a><p>Custom ERP &amp; mobile apps for growing businesses.</p></div>
+  <div><h4>Company</h4><a href="/about">About</a><a href="/careers">Careers</a><a href="/blog">Blog</a></div>
+  <div><h4>Services</h4><a href="/services">Web Development</a><a href="/services">Mobile Apps</a><a href="/services">Custom ERP</a></div>
+  <div><h4>Get in touch</h4><a href="mailto:prembahadur5@gmail.com">prembahadur5@gmail.com</a><a class="admin-link" href="/admin/login">Admin →</a></div>
+</div><div class="footer-bottom">© {{ year }} PBR Technologies</div></footer>
+<a class="whatsapp" href="https://wa.me/919999999999" target="_blank" rel="noopener">◉ <span>WhatsApp</span></a>
+<script src="{{ url_for('static', path='js/site.js') }}"></script>{% block scripts %}{% endblock %}
+</body></html>
