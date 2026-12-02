@@ -1,0 +1,6 @@
+{
+  "name": "pbr-technologies",
+  "main": "main.py",
+  "compatibility_date": "2026-12-02",
+  "compatibility_flags": ["python_workers"]
+}
