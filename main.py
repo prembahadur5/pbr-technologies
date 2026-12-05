@@ -211,3 +211,7 @@ async def not_found(request: Request, exc):
     response = render(request, "404.html", title="Page not found")
     response.status_code = 404
     return response
+
+from workers import asgi
+
+Default = asgi.entrypoint(app)
